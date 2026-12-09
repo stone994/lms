@@ -3,77 +3,91 @@
 
 @section('content')
 
-<div class="w-full max-w-7xl mx-auto bg-white p-6 rounded-xl shadow-sm">
+{{ html()->div()->class('w-full max-w-7xl mx-auto bg-white p-6 rounded-xl shadow-sm')->open() }}
 
-    <h2 class="text-xl font-bold mb-4">Teacher Subject Allocation</h2>
+    {{ html()->element('h2', 'Teacher Subject Allocation')
+        ->class('text-xl font-bold mb-4') }}
 
-    <form action="{{ route('teacher_subject_allocation.store') }}"
-          method="POST" class="space-y-4">
-
-        @csrf
+    {{ html()->form('POST', route('teacher_subject_allocation.store'))
+        ->class('space-y-4')
+        ->open() }}
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
 
+            {{-- Teacher Dropdown --}}
             <div>
-                <label>Teacher</label>
-                <select name="teacher_id" class="w-full border p-2 rounded">
-                    <option value="">Select Teacher</option>
-                    @foreach ($teachers as $teacher)
-                        <option value="{{ $teacher->id }}">
-                            {{ $teacher->name }}
-                        </option>
-                    @endforeach
-                </select>
+                {{ html()->label('Teacher', 'teacher_id') }}
+
+                {{ html()->select(
+                    'teacher_id',
+                    $teachers->pluck('name', 'id')->toArray()
+                )
+                    ->placeholder('Select Teacher')
+                    ->required()
+                    ->class('w-full border p-2 rounded') }}
+
                 @error('teacher_id')
                     <p class="text-red-500">{{ $message }}</p>
                 @enderror
             </div>
 
+            {{-- Subject Dropdown --}}
             <div>
-                <label>Subject</label>
-                <select name="subject_id" class="w-full border p-2 rounded">
-                    <option value="">Select Subject</option>
-                    @foreach ($subjects as $subject)
-                        <option value="{{ $subject->id }}">
-                            {{ $subject->name }}
-                        </option>
-                    @endforeach
-                </select>
+                {{ html()->label('Subject', 'subject_id') }}
+
+                {{ html()->select(
+                    'subject_id',
+                    $subjects->pluck('name', 'id')->toArray()
+                )
+                    ->placeholder('Select Subject')
+                    ->required()
+                    ->class('w-full border p-2 rounded') }}
+
                 @error('subject_id')
                     <p class="text-red-500">{{ $message }}</p>
                 @enderror
             </div>
 
+            {{-- Semester Dropdown --}}
             <div>
-                <label>Semester</label>
-                <select name="semester_id" class="w-full border p-2 rounded">
-                    <option value="">Select Semester</option>
-                    @foreach ($semesters as $semester)
-                        <option value="{{ $semester->id }}">
-                            {{ $semester->semester_number }}
-                        </option>
-                    @endforeach
-                </select>
+                {{ html()->label('Semester', 'semester_id') }}
+
+                {{ html()->select(
+                    'semester_id',
+                    $semesters->pluck('semester_number', 'id')->toArray()
+                )
+                    ->placeholder('Select Semester')
+                    ->required()
+                    ->class('w-full border p-2 rounded') }}
+
                 @error('semester_id')
                     <p class="text-red-500">{{ $message }}</p>
                 @enderror
             </div>
 
+            {{-- Section --}}
             <div>
-                <label>Section</label>
-                <input type="text" name="section"
-                       placeholder="A"
-                       class="w-full border p-2 rounded">
+                {{ html()->label('Section', 'section') }}
+
+                {{ html()->text('section')
+                    ->placeholder('A')
+                    ->required()
+                    ->class('w-full border p-2 rounded') }}
+
                 @error('section')
                     <p class="text-red-500">{{ $message }}</p>
                 @enderror
             </div>
 
+            {{-- Session --}}
             <div>
-                <label>Session</label>
-                <input type="text" name="session"
-                       placeholder="Fall 2026"
-                       class="w-full border p-2 rounded">
+                {{ html()->label('Session', 'session') }}
+
+                {{ html()->text('session')
+                    ->placeholder('Fall 2026')
+                    ->required()
+                    ->class('w-full border p-2 rounded') }}
+
                 @error('session')
                     <p class="text-red-500">{{ $message }}</p>
                 @enderror
@@ -82,14 +96,15 @@
         </div>
 
         <div class="flex justify-end">
-            <button type="submit"
-                    class="px-4 py-2 bg-green-600 text-white rounded">
-                Create Allocation
-            </button>
+
+            {{ html()->button('Create Allocation')
+                ->type('submit')
+                ->class('px-4 py-2 bg-green-600 text-white rounded') }}
+
         </div>
 
-    </form>
+    {{ html()->form()->close() }}
 
-</div>
+{{ html()->div()->close() }}
 
 @endsection

@@ -4,7 +4,6 @@
 @section('content')
 
 <div class="w-full max-w-7xl mx-auto bg-white p-6 rounded-xl shadow-sm">
-<<<<<<< HEAD
 
     <h2 class="text-xl font-bold mb-4">Enroll Student</h2>
 
@@ -93,7 +92,6 @@
             ], 'active')
             ->class('w-full rounded-lg border px-3 py-2') }}
         </div>
-=======
     <h2 class="text-xl font-bold mb-4">Enroll student</h2>
     {{ html()->form('POST', route('enrollments.store'))->open() }}
 
@@ -146,7 +144,6 @@
                     No subjects found. Please add subjects first.
                 </p>
             @endforelse
->>>>>>> 860f18a24a334d84c2963f7c3f0f60d7a59242fd
 
         </div>
 
@@ -183,7 +180,6 @@
 </div>
 
 @endsection
-=======
           
             
         <div class="flex justify-end space-x-2 pt-2">
@@ -193,4 +189,3 @@
     {{ html()->form()->close() }}
 </div>
 @endsection
->>>>>>> 860f18a24a334d84c2963f7c3f0f60d7a59242fd

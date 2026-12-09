@@ -41,18 +41,13 @@
 
                 
             </table>
-<<<<<<< HEAD
          {{ html()->div()->close() }}
 
     {{ html()->div()->close() }}
 
 {{ html()->div()->close() }}
-=======
-        </div>
-    </div>
-</div>
+      
 
->>>>>>> 860f18a24a334d84c2963f7c3f0f60d7a59242fd
 <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
 <script src="https://cdn.datatables.net/2.3.4/js/dataTables.min.js"></script>
 <script>

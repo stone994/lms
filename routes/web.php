@@ -8,6 +8,8 @@ use App\Http\Controllers\SubjectController;
 use App\Http\Controllers\TeacherController;
 use App\Http\Controllers\AcademicController;
 use App\Http\Controllers\EnrollmentController;
+use App\Http\Controllers\TimetableController;
+
 use App\Http\Controllers\TeacherSubjectAllocationController;
 use Illuminate\Support\Facades\Route;
 
@@ -78,6 +80,17 @@ Route::middleware(['auth','role:admin'])->group(function(){
     Route::resource('teacher_subject_allocation',TeacherSubjectAllocationController::class);
 });
 
+//timetable
+
+Route::middleware(['auth', 'role:admin'])->group(function () {
+
+    Route::get('/timetables/data',
+        [TimetableController::class, 'getTimetable']
+    )->name('timetables.data');
+
+    Route::resource('timetables', TimetableController::class);
+
+});
 
 
 require __DIR__.'/auth.php';

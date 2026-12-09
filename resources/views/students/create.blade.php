@@ -15,7 +15,6 @@
         ->class('space-y-4')
         ->open() !!}
 
-
         {{-- Validation Errors --}}
         @if ($errors->any())
 

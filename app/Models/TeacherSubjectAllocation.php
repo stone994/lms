@@ -23,4 +23,7 @@ class TeacherSubjectAllocation extends Model
     public function semester(){
         return $this->belongsTo(Semester::class);
     }
+    public function timetables(){
+        return $this->hasMany(Timetable::class,'allocation_id');
+    }
 }
