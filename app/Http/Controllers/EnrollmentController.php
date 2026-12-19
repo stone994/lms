@@ -59,15 +59,20 @@ class EnrollmentController extends Controller
     /**
      * Show create enrollment form.
      */
-    public function create()
-    {
-        $programs = Program::pluck('name', 'id');
-        $students = Student::all();
-        $semesters = Semester::all();
-        $subjects = Subject::all();
+   public function create()
+{
+    $programs = Program::all();
+    $students = Student::all();
+    $semesters = Semester::all();
+    $subjects = Subject::all();
 
-        return view('enrollments.create', get_defined_vars());
-    }
+    return view('enrollments.create', compact(
+        'programs',
+        'students',
+        'semesters',
+        'subjects'
+    ));
+}
 
     /**
      * Store new enrollment.

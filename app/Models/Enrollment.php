@@ -25,8 +25,16 @@ class Enrollment extends Model
     public function semester(){
         return $this->belongsTo(Semester::class);
     }
-    public function subjects(){
-        return $this->belongsToMany(Subject::class,'enrollment_subjects')
-        ->withTimestamps();
+     public function subjects()
+    {
+        return $this->belongsToMany(
+            Subject::class,
+            'enrollment_subjects',
+            'enrollment_id',
+            'subject_id'
+        );
+    }
+    public function attendances(){
+        return $this->hasMany(Attendance::class);
     }
 }

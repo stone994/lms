@@ -32,8 +32,14 @@ class Subject extends Model
         return $this->belongsToMany(Enrollment::class,'enrollment_subjects')
         ->withTimestamps();
     }
-    public function teacherAllocation(){
+    public function teacherAllocation()
+    {
         return $this->hasMany(TeacherSubjectAllocation::class);
+    }
+
+    public function attendances()
+    {
+        return $this->hasMany(Attendance::class);
     }
     
 }

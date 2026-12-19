@@ -1,4 +1,3 @@
-
 @extends('layouts.welcome')
 
 @section('content')
@@ -7,185 +6,158 @@
 
     <h2 class="text-xl font-bold mb-4">Enroll Student</h2>
 
-    {{ html()->form('POST')->route('enrollments.store')->open() }}
+    <form action="{{ route('enrollments.store') }}" method="POST">
+        @csrf
 
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
 
-        <!-- Program -->
-        <div>
-            {{ html()->label('Program', 'program_id') }}
+            {{-- Program --}}
+            <div>
+                <label for="program_id">Program</label>
 
-            {{ html()->select(
-                'program_id',
-                $programs->pluck('name', 'id')->toArray()
-            )->placeholder('Select Program')->class('w-full rounded-lg border px-3 py-2') }}
-        </div>
+                <select name="program_id" id="program_id"
+                    class="w-full rounded-lg border px-3 py-2">
 
-        <!-- Student -->
-        <div>
-            {{ html()->label('Student', 'student_id') }}
+                    <option value="">Select Program</option>
 
-            {{ html()->select(
-                'student_id',
-                $students->pluck('name', 'id')->toArray()
-            )->placeholder('Select Student')->class('w-full rounded-lg border px-3 py-2') }}
-        </div>
+                    @foreach($programs as $program)
+                        <option value="{{ $program->id }}"
+                            {{ old('program_id') == $program->id ? 'selected' : '' }}>
+                            {{ $program->name }}
+                        </option>
+                    @endforeach
 
-        <!-- Semester -->
-        <div>
-            {{ html()->label('Semester', 'semester_id') }}
+                </select>
 
-            {{ html()->select(
-                'semester_id',
-                $semesters->pluck('semester_number', 'id')->toArray()
-            )->placeholder('Select Semester')->class('w-full rounded-lg border px-3 py-2') }}
-        </div>
+                @error('program_id')
+                    <p class="text-red-600">{{ $message }}</p>
+                @enderror
+            </div>
 
-        <!-- Subjects -->
-        <div>
+            {{-- Student --}}
+            <div>
+                <label for="student_id">Student</label>
 
-            {{ html()->label('Select Subjects') }}
+                <select name="student_id" id="student_id"
+                    class="w-full rounded-lg border px-3 py-2">
 
-            @forelse($subjects as $subject)
+                    <option value="">Select Student</option>
 
-                <div class="flex items-center space-x-2">
+                    @foreach($students as $student)
+                        <option value="{{ $student->id }}"
+                            {{ old('student_id') == $student->id ? 'selected' : '' }}>
+                            {{ $student->name }}
+                        </option>
+                    @endforeach
 
-                    {{ html()->checkbox(
-                        'subject_ids[]',
-                        false,
-                        $subject->id
-                    ) }}
+                </select>
 
-                    {{ html()->label(
-                        $subject->name,
-                        'subject_ids'
-                    ) }}
+                @error('student_id')
+                    <p class="text-red-600">{{ $message }}</p>
+                @enderror
+            </div>
 
-                </div>
+            {{-- Semester --}}
+            <div>
+                <label for="semester_id">Semester</label>
 
-            @empty
+                <select name="semester_id" id="semester_id"
+                    class="w-full rounded-lg border px-3 py-2">
 
-                <p class="text-red-600 text-sm">
-                    No subjects found. Please add subjects first.
-                </p>
+                    <option value="">Select Semester</option>
 
-            @endforelse
+                    @foreach($semesters as $semester)
+                        <option value="{{ $semester->id }}"
+                            {{ old('semester_id') == $semester->id ? 'selected' : '' }}>
+                            {{ $semester->semester_number }}
+                        </option>
+                    @endforeach
 
-        </div>
+                </select>
 
-        <!-- Session -->
-        <div>
-            {{ html()->label('Session', 'session') }}
+                @error('semester_id')
+                    <p class="text-red-600">{{ $message }}</p>
+                @enderror
+            </div>
 
-            {{ html()->text('session')
-                ->placeholder('Fall 2026')
-                ->class('w-full rounded-lg border px-3 py-2') }}
-        </div>
+            {{-- Subjects --}}
+            <div>
+                <label class="block mb-2">Select Subjects</label>
 
-        <!-- Status -->
-        <div>
-            {{ html()->label('Status', 'status') }}
+                @forelse($subjects as $subject)
 
-            {{ html()->select('status', [
-                'active' => 'Active',
-                'inactive' => 'Inactive'
-            ], 'active')
-            ->class('w-full rounded-lg border px-3 py-2') }}
-        </div>
-    <h2 class="text-xl font-bold mb-4">Enroll student</h2>
-    {{ html()->form('POST', route('enrollments.store'))->open() }}
+                    <div class="flex items-center gap-2 mb-2">
 
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <div>
-            <label for="program_id" class="block text-sm font-medium text-gray-700 mb-1">Program</label>
-            {{ html()->select('program_id', $programs)->placeholder('Select Program')->class('w-full rounded-lg border-gray-300 border px-3 py-2 text-sm text-gray-700 bg-white shadow-sm focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 focus:outline-none transition') }}
-        </div>
+                        <input type="checkbox"
+                            name="subject_ids[]"
+                            value="{{ $subject->id }}"
+                            id="subject_{{ $subject->id }}"
+                            {{ in_array($subject->id, old('subject_ids', [])) ? 'checked' : '' }}>
 
-        <div>
-            <label for="student_id" class="block text-sm font-medium text-gray-700 mb-1">Student</label>
-            <select name="student_id" id="student_id" class="w-full rounded-lg border-gray-300 border px-3 py-2 text-sm text-gray-700 bg-white shadow-sm focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 focus:outline-none transition">
-                <option value="">Select Student</option>
-                @foreach ($students as $student)
-                    <option value="{{ $student->id }}">{{ $student->name }}</option>
-                @endforeach
-            </select>
-        </div>
+                        <label for="subject_{{ $subject->id }}">
+                            {{ $subject->name }}
+                        </label>
 
-        <div>
-            <label for="semester_id" class="block text-sm font-medium text-gray-700 mb-1">Semester</label>
-            <select name="semester_id" id="semester_id" class="w-full rounded-lg border-gray-300 border px-3 py-2 text-sm text-gray-700 bg-white shadow-sm focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 focus:outline-none transition">
-                <option value="">Select Semester</option>
-                @foreach ($semesters as $semester)
-                    <option value="{{ $semester->id }}">{{ $semester->semester_number }}</option>
-                @endforeach
-            </select>
-        </div>
-     
-    <div>
-    <label class="block text-sm font-medium text-gray-700 mb-1">
-            Select Subjects
-        </label>
-        
-            @forelse($subjects as $subject)
-                <label class="flex items-center space-x-2 text-sm text-gray-700 cursor-pointer">
-                    <input
-                        type="checkbox"
-                        name="subject_ids[]"
-                        value="{{ $subject->id }}"
-                        class="rounded text-blue-600"
-                    >
+                    </div>
 
-                    <span>
-                        {{ $subject->name }} 
-                    </span>
-                </label>
-            @empty
-                <p class="text-red-600 text-sm">
-                    No subjects found. Please add subjects first.
-                </p>
-            @endforelse
+                @empty
+                    <p class="text-red-600">
+                        No subjects found.
+                    </p>
+                @endforelse
+            </div>
+
+            {{-- Session --}}
+            <div>
+                <label for="session">Session</label>
+
+                <input type="text"
+                    name="session"
+                    id="session"
+                    value="{{ old('session') }}"
+                    placeholder="Fall 2026"
+                    class="w-full rounded-lg border px-3 py-2">
+
+                @error('session')
+                    <p class="text-red-600">{{ $message }}</p>
+                @enderror
+            </div>
+
+            {{-- Status --}}
+            <div>
+                <label for="status">Status</label>
+
+                <select name="status" id="status"
+                    class="w-full rounded-lg border px-3 py-2">
+
+                    <option value="active">Active</option>
+                    <option value="inactive">Inactive</option>
+
+                </select>
+
+                @error('status')
+                    <p class="text-red-600">{{ $message }}</p>
+                @enderror
+            </div>
 
         </div>
 
-        <div>
-            <label for="session" class="block text-sm font-medium text-gray-700 mb-1">Session</label>
-            <input type="text" name="session" id="session" placeholder="Fall 2026" class="w-full rounded-lg border-gray-300 border px-3 py-2 text-sm text-gray-700 bg-white shadow-sm placeholder-gray-400 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 focus:outline-none transition">
+        <div class="mt-6 flex gap-2">
+
+            <button type="submit"
+                class="px-4 py-2 bg-green-600 text-white rounded-lg">
+                Save Enrollment
+            </button>
+
+            <a href="{{ route('enrollments.index') }}"
+                class="px-4 py-2 bg-gray-200 rounded-lg">
+                Cancel
+            </a>
+
         </div>
 
-        <div>
-            <label for="status" class="block text-sm font-medium text-gray-700 mb-1">Status</label>
-            <select name="status" id="status" class="w-full rounded-lg border-gray-300 border px-3 py-2 text-sm text-gray-700 bg-white shadow-sm focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 focus:outline-none transition">
-                <option value="active">Active</option>
-                <option value="inactive">Inactive</option>
-            </select>
-        </div>
-    </div>
-
-<<<<<<< HEAD
-    <!-- Buttons -->
-    <div class="flex justify-end space-x-2 pt-2">
-
-        <a href="{{ route('enrollments.index') }}"
-           class="px-4 py-2 bg-gray-200 rounded-lg text-sm">
-            Cancel
-        </a>
-
-        {{ html()->submit('Save Enrollment')
-            ->class('px-4 py-2 bg-green-600 text-white rounded-lg text-sm') }}
-
-    </div>
-
-    {{ html()->form()->close() }}
+    </form>
 
 </div>
 
-@endsection
-          
-            
-        <div class="flex justify-end space-x-2 pt-2">
-            <a href="{{ route('enrollments.index') }}" class="px-4 py-2 bg-gray-200 rounded-lg text-sm">Cancel</a>
-            <button type="submit" class="px-4 py-2 bg-green-600 text-white rounded-lg text-sm">Save Enrollment</button>
-        </div>
-    {{ html()->form()->close() }}
-</div>
 @endsection

@@ -130,9 +130,9 @@
                 ->open() !!}
 
                 {!! html()->input('file', 'image')
-                    ->id('image')
-                    ->accept('image/jpeg,image/png,image/webp')
-                    ->class('block w-full text-sm text-gray-600 file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:bg-blue-100 file:text-blue-700 file:font-semibold hover:file:bg-blue-200') !!}
+    ->id('image')
+    ->attribute('accept', 'image/jpeg,image/png,image/webp')
+    ->class('block w-full text-sm text-gray-600 file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:bg-blue-100 file:text-blue-700 file:font-semibold hover:file:bg-blue-200') !!}
 
                 {!! html()->element('p', 'Please select a JPG, PNG or WEBP image.')
                     ->class('text-xs text-gray-500 mt-3') !!}

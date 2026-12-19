@@ -7,6 +7,7 @@ use App\Http\Controllers\StudentController;
 use App\Http\Controllers\SubjectController;
 use App\Http\Controllers\TeacherController;
 use App\Http\Controllers\AcademicController;
+use App\Http\Controllers\AttendenceController;
 use App\Http\Controllers\EnrollmentController;
 use App\Http\Controllers\TimetableController;
 
@@ -90,6 +91,13 @@ Route::middleware(['auth', 'role:admin'])->group(function () {
 
     Route::resource('timetables', TimetableController::class);
 
+});
+//attendance 
+
+Route::middleware(['auth','role:admin'])->group(function(){
+  Route::get('/attendances/data', [AttendenceController::class, 'getData'])
+    ->name('attendances.data');
+    Route::resource('attendances',AttendenceController::class);
 });
 
 
