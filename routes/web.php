@@ -7,6 +7,7 @@ use App\Http\Controllers\StudentController;
 use App\Http\Controllers\SubjectController;
 use App\Http\Controllers\TeacherController;
 use App\Http\Controllers\AcademicController;
+use App\Http\Controllers\AssignmentController;
 use App\Http\Controllers\AttendenceController;
 use App\Http\Controllers\EnrollmentController;
 use App\Http\Controllers\TimetableController;
@@ -100,5 +101,15 @@ Route::middleware(['auth','role:admin'])->group(function(){
     Route::resource('attendances',AttendenceController::class);
 });
 
+//assignments
+Route::middleware(['auth', 'role:admin'])->group(function () {
+
+    Route::get('/assignments/data',
+        [AssignmentController::class, 'getAssignments']
+    )->name('assignments.data');
+
+    Route::resource('assignments', AssignmentController::class);
+
+});
 
 require __DIR__.'/auth.php';

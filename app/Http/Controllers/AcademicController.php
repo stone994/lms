@@ -7,7 +7,6 @@ use Yajra\DataTables\Facades\DataTables;
 use Illuminate\Http\Request;
 
 use function Laravel\Prompts\datatable;
-
 class AcademicController extends Controller
 {
     /**

@@ -1,15 +1,18 @@
-
 @extends('layouts.welcome')
 
 @section('content')
+
 <link rel="stylesheet"
     href="https://cdn.datatables.net/2.3.4/css/dataTables.dataTables.min.css">
+
 {{ html()->div()->class('container-fluid pt-4')->open() }}
 
    
         {{ html()->div()->class('flex justify-between items-center mb-3 ml-3')->open() }}
 
-        <h2 class="text-2xl font-bold">Enrollment</h2>
+<h2 class="text-2xl font-bold">
+    Enrollment
+</h2>
 {{ html()->a(route('enrollments.create'),'New Enrollment')->class('inline-flex items-center px-4 py-2 mr-3 bg-blue-600 hover:bg-blue-700 text-white font-medium text-sm rounded-md shadow-sm') }}
         
   {{html()->div()->close()}}

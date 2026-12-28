@@ -12,6 +12,7 @@
         "laravel/tinker": "^3.0",
         "spatie/laravel-html": "^3.13",
         "spatie/laravel-permission": "^8.5",
+        "spatie/laravel-tags": "^4.12",
         "yajra/laravel-datatables-oracle": "^13.3"
     },
     "require-dev": {

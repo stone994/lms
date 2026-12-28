@@ -29,4 +29,7 @@ class Teacher extends Model
     public function subjectAllocation(){
         return $this->hasMany(TeacherSubjectAllocation::class);
     }
+    public function assignments(){
+        return $this->hasMany(Assignment::class);
+    }
 }

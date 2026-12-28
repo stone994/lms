@@ -21,8 +21,7 @@ class AttendenceController extends Controller
             'enrollment.student',
             'subject'
         ]);
-
-        return DataTables::of($attendances)
+        return DataTables::eloquent($attendances)
 
             ->addColumn('enrollment_name', function ($attendance) {
                 return $attendance->enrollment->student->name ?? 'N/A';

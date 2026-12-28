@@ -1,163 +1,160 @@
+
 @extends('layouts.welcome')
 
 @section('content')
 
-<div class="w-full max-w-7xl mx-auto bg-white p-6 rounded-xl shadow-sm">
+{{ html()->div()->class('container-fluid pt-4')->open() }}
 
-    <h2 class="text-xl font-bold mb-4">Enroll Student</h2>
+    {{ html()->div()->class('max-w-7xl mx-auto bg-white p-6 rounded-xl shadow-sm')->open() }}
 
-    <form action="{{ route('enrollments.store') }}" method="POST">
-        @csrf
+        <h2 class="text-xl font-bold mb-4">Enroll Student</h2>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
 
-            {{-- Program --}}
-            <div>
-                <label for="program_id">Program</label>
+        {{ html()->form('POST', route('enrollments.store'))->open() }}
 
-                <select name="program_id" id="program_id"
-                    class="w-full rounded-lg border px-3 py-2">
+            {{ html()->div()->class('grid grid-cols-1 md:grid-cols-2 gap-6')->open() }}
 
-                    <option value="">Select Program</option>
+                {{-- Program --}}
+                {{ html()->div()->open() }}
 
-                    @foreach($programs as $program)
-                        <option value="{{ $program->id }}"
-                            {{ old('program_id') == $program->id ? 'selected' : '' }}>
-                            {{ $program->name }}
-                        </option>
-                    @endforeach
+                    {{ html()->label('Program', 'program_id') }}
 
-                </select>
+                    {{ html()->select(
+                        'program_id',
+                        $programs->pluck('name', 'id')->toArray(),
+                        old('program_id')
+                    )->placeholder('Select Program')
+                     ->class('w-full rounded-lg border px-3 py-2') }}
 
-                @error('program_id')
-                    <p class="text-red-600">{{ $message }}</p>
-                @enderror
-            </div>
+                    @error('program_id')
+                        {{ html()->p($message)->class('text-red-600') }}
+                    @enderror
 
-            {{-- Student --}}
-            <div>
-                <label for="student_id">Student</label>
+                {{ html()->div()->close() }}
 
-                <select name="student_id" id="student_id"
-                    class="w-full rounded-lg border px-3 py-2">
+                {{-- Student --}}
+                {{ html()->div()->open() }}
 
-                    <option value="">Select Student</option>
+                    {{ html()->label('Student', 'student_id') }}
 
-                    @foreach($students as $student)
-                        <option value="{{ $student->id }}"
-                            {{ old('student_id') == $student->id ? 'selected' : '' }}>
-                            {{ $student->name }}
-                        </option>
-                    @endforeach
+                    {{ html()->select(
+                        'student_id',
+                        $students->pluck('name', 'id')->toArray(),
+                        old('student_id')
+                    )->placeholder('Select Student')
+                     ->class('w-full rounded-lg border px-3 py-2') }}
 
-                </select>
+                    @error('student_id')
+                        {{ html()->p($message)->class('text-red-600') }}
+                    @enderror
 
-                @error('student_id')
-                    <p class="text-red-600">{{ $message }}</p>
-                @enderror
-            </div>
+                {{ html()->div()->close() }}
 
-            {{-- Semester --}}
-            <div>
-                <label for="semester_id">Semester</label>
+                {{-- Semester --}}
+                {{ html()->div()->open() }}
 
-                <select name="semester_id" id="semester_id"
-                    class="w-full rounded-lg border px-3 py-2">
+                    {{ html()->label('Semester', 'semester_id') }}
 
-                    <option value="">Select Semester</option>
+                    {{ html()->select(
+                        'semester_id',
+                        $semesters->pluck('semester_number', 'id')->toArray(),
+                        old('semester_id')
+                    )->placeholder('Select Semester')
+                     ->class('w-full rounded-lg border px-3 py-2') }}
 
-                    @foreach($semesters as $semester)
-                        <option value="{{ $semester->id }}"
-                            {{ old('semester_id') == $semester->id ? 'selected' : '' }}>
-                            {{ $semester->semester_number }}
-                        </option>
-                    @endforeach
+                    @error('semester_id')
+                        {{ html()->p($message)->class('text-red-600') }}
+                    @enderror
 
-                </select>
+                {{ html()->div()->close() }}
 
-                @error('semester_id')
-                    <p class="text-red-600">{{ $message }}</p>
-                @enderror
-            </div>
+                {{-- Subjects --}}
+                {{ html()->div()->open() }}
 
-            {{-- Subjects --}}
-            <div>
-                <label class="block mb-2">Select Subjects</label>
+                    {{ html()->label('Select Subjects')->class('block mb-2') }}
 
-                @forelse($subjects as $subject)
+                    @forelse($subjects as $subject)
 
-                    <div class="flex items-center gap-2 mb-2">
+                        {{ html()->div()->class('flex items-center gap-2 mb-2')->open() }}
 
-                        <input type="checkbox"
-                            name="subject_ids[]"
-                            value="{{ $subject->id }}"
-                            id="subject_{{ $subject->id }}"
-                            {{ in_array($subject->id, old('subject_ids', [])) ? 'checked' : '' }}>
+                            {{ html()->checkbox(
+                                'subject_ids[]',
+                                in_array($subject->id, old('subject_ids', [])),
+                                $subject->id
+                            )->id('subject_'.$subject->id) }}
 
-                        <label for="subject_{{ $subject->id }}">
-                            {{ $subject->name }}
-                        </label>
+                            {{ html()->label(
+                                $subject->name,
+                                'subject_'.$subject->id
+                            ) }}
 
-                    </div>
+                        {{ html()->div()->close() }}
 
-                @empty
-                    <p class="text-red-600">
-                        No subjects found.
-                    </p>
-                @endforelse
-            </div>
+                    @empty
 
-            {{-- Session --}}
-            <div>
-                <label for="session">Session</label>
+                        {{ html()->p('No subjects found.')->class('text-red-600') }}
 
-                <input type="text"
-                    name="session"
-                    id="session"
-                    value="{{ old('session') }}"
-                    placeholder="Fall 2026"
-                    class="w-full rounded-lg border px-3 py-2">
+                    @endforelse
 
-                @error('session')
-                    <p class="text-red-600">{{ $message }}</p>
-                @enderror
-            </div>
+                    @error('subject_ids')
+                        {{ html()->p($message)->class('text-red-600') }}
+                    @enderror
 
-            {{-- Status --}}
-            <div>
-                <label for="status">Status</label>
+                    @error('subject_ids.*')
+                        {{ html()->p($message)->class('text-red-600') }}
+                    @enderror
 
-                <select name="status" id="status"
-                    class="w-full rounded-lg border px-3 py-2">
+                {{ html()->div()->close() }}
 
-                    <option value="active">Active</option>
-                    <option value="inactive">Inactive</option>
+                {{-- Session --}}
+                {{ html()->div()->open() }}
 
-                </select>
+                    {{ html()->label('Session', 'session') }}
 
-                @error('status')
-                    <p class="text-red-600">{{ $message }}</p>
-                @enderror
-            </div>
+                    {{ html()->text('session', old('session'))
+                        ->placeholder('Fall 2026')
+                        ->class('w-full rounded-lg border px-3 py-2') }}
 
-        </div>
+                    @error('session')
+                        {{ html()->p($message)->class('text-red-600') }}
+                    @enderror
 
-        <div class="mt-6 flex gap-2">
+                {{ html()->div()->close() }}
 
-            <button type="submit"
-                class="px-4 py-2 bg-green-600 text-white rounded-lg">
-                Save Enrollment
-            </button>
+                {{-- Status --}}
+                {{ html()->div()->open() }}
 
-            <a href="{{ route('enrollments.index') }}"
-                class="px-4 py-2 bg-gray-200 rounded-lg">
-                Cancel
-            </a>
+                    {{ html()->label('Status', 'status') }}
 
-        </div>
+                    {{ html()->select('status', [
+                        'active' => 'Active',
+                        'inactive' => 'Inactive'
+                    ], old('status', 'active'))
+                        ->class('w-full rounded-lg border px-3 py-2') }}
 
-    </form>
+                    @error('status')
+                        {{ html()->p($message)->class('text-red-600') }}
+                    @enderror
 
-</div>
+                {{ html()->div()->close() }}
+
+            {{ html()->div()->close() }}
+
+            {{-- Buttons --}}
+            {{ html()->div()->class('mt-6 flex gap-2')->open() }}
+
+                {{ html()->submit('Save Enrollment')
+                    ->class('px-4 py-2 bg-green-600 hover:bg-green-700 text-white rounded-lg') }}
+
+                {{ html()->a(route('enrollments.index'), 'Cancel')
+                    ->class('px-4 py-2 bg-gray-200 hover:bg-gray-300 rounded-lg') }}
+
+            {{ html()->div()->close() }}
+
+        {{ html()->form()->close() }}
+
+    {{ html()->div()->close() }}
+
+{{ html()->div()->close() }}
 
 @endsection
