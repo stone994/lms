@@ -8,6 +8,7 @@ use App\Http\Controllers\SubjectController;
 use App\Http\Controllers\TeacherController;
 use App\Http\Controllers\AcademicController;
 use App\Http\Controllers\AssignmentController;
+use App\Http\Controllers\AssignmentSubmissionController;
 use App\Http\Controllers\AttendenceController;
 use App\Http\Controllers\EnrollmentController;
 use App\Http\Controllers\TimetableController;
@@ -109,6 +110,16 @@ Route::middleware(['auth', 'role:admin'])->group(function () {
     )->name('assignments.data');
 
     Route::resource('assignments', AssignmentController::class);
+
+});
+
+Route::middleware(['auth', 'role:admin'])->group(function () {
+
+    Route::get('/submissions/data',
+        [AssignmentSubmissionController::class, 'getsubmissions']
+    )->name('submissions.data');
+
+    Route::resource('submissions', AssignmentSubmissionController::class);
 
 });
 

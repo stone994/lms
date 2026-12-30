@@ -106,7 +106,7 @@ class AssignmentController extends Controller
 
         $assignments->teacher()->sync($request->input('teacher_ids',[]));
 
-        return redirect()->route('assignments.index')->with('success','assignments created successfully');
+        return redirect()->route('assignments.index')->with('success','assignments updateed successfully');
     }
 
     /**

@@ -2,10 +2,12 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
 class Assignment extends Model
 {
+    use HasFactory;
     protected $fillable = [
         'subject_id',
         'teacher_id',
@@ -19,6 +21,10 @@ class Assignment extends Model
     }
     public function teacher(){
         return $this->belongsTo(Teacher::class);
+    }
+    public function submissions() {
+        return $this->hasMany(AssignmentSubmission::class);
+
     }
     
 }

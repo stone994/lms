@@ -19,4 +19,8 @@ class Student extends Model
         'cnic',
         'path',
     ];
+    public function assignmentSubmission(){
+        return $this->hasMany(AssignmentSubmission::class);
+    }
+    
 }
