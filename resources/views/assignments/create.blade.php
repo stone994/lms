@@ -23,7 +23,7 @@
 
                 {{ html()->select(
                     'subject_id',
-                    $subjects->pluck('name', 'id')->toArray(),
+                    $subjects,
                     old('subject_id')
                 )->placeholder('Select Subject')
                  ->class('w-full rounded-lg border px-3 py-2') }}
@@ -39,7 +39,7 @@
 
                 {{ html()->select(
                     'teacher_id',
-                    $teachers->pluck('name', 'id')->toArray(),
+                    $teachers,
                     old('teacher_id')
                 )->placeholder('Select Teacher')
                  ->class('w-full rounded-lg border px-3 py-2') }}

@@ -37,13 +37,26 @@ class TeacherController extends Controller
             })
 
             ->addColumn('edit', function ($teacher) {
-                return route('teachers.edit', $teacher->id);
+                 return '<a href="' . route('teachers.edit', $teacher->id) . '" class="bg-blue-600 text-white px-3 py-2 rounded-lg">Edit</a>';
             })
 
             ->addColumn('delete', function ($teacher) {
-                return route('teachers.destroy', $teacher->id);
-            })
+                 return '
+                    <form action="' . route('teachers.destroy', $teacher->id) . '"
+                        method="POST"
+                        onsubmit="return confirm(\'Are you sure you want to delete this teacher?\')">
 
+                        ' . csrf_field() . '
+                        ' . method_field('DELETE') . '
+
+                        <button type="submit"
+                            class="bg-red-600 text-white px-3 py-2 rounded-lg">
+                            Delete
+                        </button>
+                    </form>
+                ';
+            })
+            ->rawColumns(['edit', 'delete'])  
             ->toJson();
     }
 

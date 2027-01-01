@@ -30,7 +30,8 @@ class AttendenceController extends Controller
             ->addColumn('subject_names', function ($attendance) {
                 return $attendance->subject->name ?? 'N/A';
             })
-
+->rawColumns(['edit', 'delete']) 
+            ->toJson()
             ->make(true);
     }
 

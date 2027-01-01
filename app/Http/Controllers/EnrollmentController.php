@@ -46,13 +46,26 @@ class EnrollmentController extends Controller
             })
 
             ->addColumn('edit', function ($enrollment) {
-                return route('enrollments.edit', $enrollment->id);
+                 return '<a href="' . route('enrollments.edit', $enrollment->id) . '" class="bg-blue-600 text-white px-3 py-2 rounded-lg">Edit</a>';
             })
 
             ->addColumn('delete', function ($enrollment) {
-                return route('enrollments.destroy', $enrollment->id);
-            })
+                return '
+                    <form action="' . route('enrollments.destroy', $enrollment->id) . '"
+                        method="POST"
+                        onsubmit="return confirm(\'Are you sure you want to delete this enrollment?\')">
 
+                        ' . csrf_field() . '
+                        ' . method_field('DELETE') . '
+
+                        <button type="submit"
+                            class="bg-red-600 text-white px-3 py-2 rounded-lg">
+                            Delete
+                        </button>
+                    </form>
+                ';
+            })
+            ->rawColumns(['edit', 'delete'])  
             ->toJson();
     }
 

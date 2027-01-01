@@ -32,14 +32,27 @@ class StudentController extends Controller
                     : null;
             })
             ->addColumn('edit', function ($student) {
-                return route('students.edit', $student->id);
+                return '<a href="' . route('students.edit', $student->id) . '" class="bg-blue-600 text-white px-3 py-2 rounded-lg">Edit</a>';
             })
             ->addColumn('delete', function ($student) {
-                return route('students.destroy', $student->id);
+                 return '
+                    <form action="' . route('students.destroy', $student->id) . '"
+                        method="POST"
+                        onsubmit="return confirm(\'Are you sure you want to delete this student?\')">
+
+                        ' . csrf_field() . '
+                        ' . method_field('DELETE') . '
+
+                        <button type="submit"
+                            class="bg-red-600 text-white px-3 py-2 rounded-lg">
+                            Delete
+                        </button>
+                    </form>
+                ';
             })
             ->addColumn('print', function ($student) {
                 return route('students.print', $student->id);
-            })
+            })            ->rawColumns(['edit', 'delete'])  
             ->toJson();
     }
 

@@ -32,13 +32,27 @@ class TimetableController extends Controller
         })
 
 ->addColumn('edit', function ($timetable) {
-                return route('timetables.edit', $timetable->id);
+                 return '<a href="' . route('timetables.edit', $timetable->id) . '" class="bg-blue-600 text-white px-3 py-2 rounded-lg">Edit</a>';
             })
 
             ->addColumn('delete', function ($timetable) {
-                return route('timetables.destroy', $timetable->id);
-            })
+                return '
+                    <form action="' . route('timetables.destroy', $timetable->id) . '"
+                        method="POST"
+                        onsubmit="return confirm(\'Are you sure you want to delete this timetable?\')">
 
+                        ' . csrf_field() . '
+                        ' . method_field('DELETE') . '
+
+                        <button type="submit"
+                            class="bg-red-600 text-white px-3 py-2 rounded-lg">
+                            Delete
+                        </button>
+                    </form>
+                ';
+            })
+            ->rawColumns(['edit', 'delete'])  
+            ->toJson()
                     ->make(true);
 
     }

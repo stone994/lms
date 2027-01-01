@@ -61,9 +61,8 @@ $(document).ready(function () {
 
             { data: 'id', name: 'id' },
 
-            { data: 'subject_name', name: 'subject.name' },
-
-            { data: 'teacher_name', name: 'teacher.name' },
+              { data: 'subject.name', name: 'subject.name' },
+            { data: 'teacher.name', name: 'teacher.name' },
 
             { data: 'title', name: 'title' },
 
@@ -76,12 +75,6 @@ $(document).ready(function () {
             {
                 data: 'edit',
                 name: 'edit',
-                render: function (data) {
-                    return `<a href="${data}"
-                        class="bg-blue-600 text-white px-3 py-2 rounded-lg">
-                        Edit
-                    </a>`;
-                },
                 orderable: false,
                 searchable: false
             },
@@ -89,20 +82,6 @@ $(document).ready(function () {
             {
                 data: 'delete',
                 name: 'delete',
-                render: function (data) {
-                    return `
-                        <form action="${data}" method="POST"
-                            onsubmit="return confirm('Are you sure?')">
-                            @csrf
-                            @method('DELETE')
-
-                            <button type="submit"
-                                class="bg-red-600 text-white px-3 py-2 rounded-lg">
-                                Delete
-                            </button>
-                        </form>
-                    `;
-                },
                 orderable: false,
                 searchable: false
             }

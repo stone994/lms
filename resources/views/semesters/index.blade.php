@@ -105,15 +105,6 @@
                     data: 'edit',
                     name: 'edit',
 
-                    render: function(data) {
-
-                        return `<a href="${data}"
-                            class="bg-slate-600 text-white px-3 py-2 rounded-lg">
-                            Edit
-                        </a>`;
-
-                    },
-
                     orderable: false,
                     searchable: false
                 },
@@ -121,25 +112,6 @@
                 {
                     data: 'delete',
                     name: 'delete',
-
-                    render: function(data) {
-
-                        return `
-                            <form action="${data}" method="POST"
-                                onsubmit="return confirm('Are you sure?')">
-
-                                @csrf
-                                @method('DELETE')
-
-                                <button type="submit"
-                                    class="bg-red-600 text-white px-3 py-2 rounded-lg">
-                                    Delete
-                                </button>
-
-                            </form>
-                        `;
-
-                    },
 
                     orderable: false,
                     searchable: false

@@ -25,11 +25,25 @@ class AcademicController extends Controller
         return DataTables::eloquent($academic)
 
         ->addColumn('edit',function($academic){
-            return route('academics.edit', $academic->id);
+            return '<a href="' . route('academics.edit', $academic->id) . '" class="bg-blue-600 text-white px-3 py-2 rounded-lg">Edit</a>';
         })
         ->addColumn('delete', function ($academic) {
-                return route('academics.destroy', $academic->id);
+                   return '
+                    <form action="' . route('academics.destroy', $academic->id) . '"
+                        method="POST"
+                        onsubmit="return confirm(\'Are you sure you want to delete this academic?\')">
+
+                        ' . csrf_field() . '
+                        ' . method_field('DELETE') . '
+
+                        <button type="submit"
+                            class="bg-red-600 text-white px-3 py-2 rounded-lg">
+                            Delete
+                        </button>
+                    </form>
+                ';
             })
+            ->rawColumns(['edit', 'delete'])  
             ->toJson();
     }
 

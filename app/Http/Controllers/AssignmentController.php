@@ -28,26 +28,26 @@ class AssignmentController extends Controller
 
         return DataTables::eloquent($assignments)
 
-             ->addColumn('subject_name', function ($assignment) {
-            return $assignment->subject
-                ? $assignment->subject->name
-                : 'N/A';
-        })
-
-        ->addColumn('teacher_name', function ($assignment) {
-            return $assignment->teacher
-                ? $assignment->teacher->name
-                : 'N/A';
-        })
-
           ->addColumn('edit', function ($assignment) {
-    return route('assignments.edit', $assignment->id);
-})
+                return '<a href="' . route('assignments.edit', $assignment->id) . '" class="bg-blue-600 text-white px-3 py-2 rounded-lg">Edit</a>';
+            })
+            ->addColumn('delete', function ($assignment) {
+                return '
+                    <form action="' . route('assignments.destroy', $assignment->id) . '"
+                        method="POST"
+                        onsubmit="return confirm(\'Are you sure you want to delete this assignment?\')">
 
-           ->addColumn('delete', function ($assignment) {
-    return route('assignments.destroy', $assignment->id);
-})
+                        ' . csrf_field() . '
+                        ' . method_field('DELETE') . '
 
+                        <button type="submit"
+                            class="bg-red-600 text-white px-3 py-2 rounded-lg">
+                            Delete
+                        </button>
+                    </form>
+                ';
+            })
+            ->rawColumns(['edit', 'delete'])  
             ->toJson();
     
     }
@@ -56,8 +56,8 @@ class AssignmentController extends Controller
      */
     public function create()
     {
-        $subjects = Subject::all();
-        $teachers = Teacher::all();
+            $subjects = Subject::pluck('name', 'id');
+        $teachers = Teacher::pluck('name', 'id');
 
         return view('assignments.create',compact('subjects','teachers'));
 
@@ -89,9 +89,10 @@ class AssignmentController extends Controller
     {
         $assignments = Assignment::with('subjects')->findOrFail($id);
 
-        $subjects = Subject::all();
-        $teachers = Teacher::all();
-        return view('assignments.edit',get_defined_vars());
+       $subjects = Subject::pluck('name', 'id');
+        $teachers = Teacher::pluck('name', 'id');
+
+        return view('assignments.edit', get_defined_vars());
     }
 
     /**
@@ -112,12 +113,13 @@ class AssignmentController extends Controller
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(string $id)
-    {
-        $assignments = Assignment::findOrFail($id);
-        $assignments->subjects()->detach();
-        $assignments->teachers()->detach();
-        $assignments->delete();
-         return redirect()->route('assignments.index')->with('success','assignments deleted successfully');
-    }
+   public function destroy(string $id)
+{
+    $assignment = Assignment::findOrFail($id);
+
+    $assignment->delete();
+
+    return redirect()->route('assignments.index')
+        ->with('success', 'Assignment deleted successfully');
+}
 }

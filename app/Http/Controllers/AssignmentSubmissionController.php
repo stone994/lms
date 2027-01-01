@@ -26,14 +26,6 @@ class AssignmentSubmissionController extends Controller
 
     return DataTables::eloquent($submissions)
 
-        ->addColumn('assignment_name', function ($submission) {
-            return $submission->assignment?->title ?? 'N/A';
-        })
-
-        ->addColumn('student_name', function ($submission) {
-            return $submission->student?->name ?? 'N/A';
-        })
-
         ->editColumn('file_path', function ($submission) {
             return $submission->file_path
                 ? asset('storage/' . $submission->file_path)
@@ -41,13 +33,26 @@ class AssignmentSubmissionController extends Controller
         })
 
         ->addColumn('edit', function ($submission) {
-            return route('submissions.edit', $submission->id);
+            return '<a href="' . route('submissions.edit', $submission->id) . '" class="bg-blue-600 text-white px-3 py-2 rounded-lg">Edit</a>';
         })
 
         ->addColumn('delete', function ($submission) {
-            return route('submissions.destroy', $submission->id);
-        })
+            return '
+                    <form action="' . route('submissions.destroy', $submission->id) . '"
+                        method="POST"
+                        onsubmit="return confirm(\'Are you sure you want to delete this submission?\')">
 
+                        ' . csrf_field() . '
+                        ' . method_field('DELETE') . '
+
+                        <button type="submit"
+                            class="bg-red-600 text-white px-3 py-2 rounded-lg">
+                            Delete
+                        </button>
+                    </form>
+                ';
+        })
+->rawColumns(['edit', 'delete']) 
         ->toJson();
 }
     /**

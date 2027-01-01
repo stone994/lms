@@ -24,14 +24,28 @@ class ProgramController extends Controller
 
         return Datatables::eloquent($programs)
          ->addColumn('edit', function ($programs) {
-                return route('programs.edit', $programs->id);
+                 return '<a href="' . route('programs.edit', $programs->id) . '" class="bg-blue-600 text-white px-3 py-2 rounded-lg">Edit</a>';
             })
             ->addColumn('delete', function ($programs) {
-                return route('programs.destroy', $programs->id);
+                 return '
+                    <form action="' . route('programs.destroy', $programs->id) . '"
+                        method="POST"
+                        onsubmit="return confirm(\'Are you sure you want to delete this program?\')">
+
+                        ' . csrf_field() . '
+                        ' . method_field('DELETE') . '
+
+                        <button type="submit"
+                            class="bg-red-600 text-white px-3 py-2 rounded-lg">
+                            Delete
+                        </button>
+                    </form>
+                ';
             })
             ->addColumn('print', function ($programs) {
                 return route('programs.print', $programs->id);
             })
+                        ->rawColumns(['edit', 'delete'])  
             ->toJson();
     }
 

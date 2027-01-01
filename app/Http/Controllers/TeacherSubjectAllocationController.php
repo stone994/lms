@@ -47,18 +47,26 @@ class TeacherSubjectAllocationController extends Controller
             })
 
             ->addColumn('edit', function ($allocate) {
-                return route(
-                    'teacher_subject_allocation.edit',
-                    $allocate->id
-                );
+                 return '<a href="' . route('allocates.edit', $allocate->id) . '" class="bg-blue-600 text-white px-3 py-2 rounded-lg">Edit</a>';
+           
             })
 
             ->addColumn('delete', function ($allocate) {
-                return route(
-                    'teacher_subject_allocation.destroy',
-                    $allocate->id
-                );
-            })
+                 return '
+                    <form action="' . route('allocates.destroy', $allocate->id) . '"
+                        method="POST"
+                        onsubmit="return confirm(\'Are you sure you want to delete this allocate?\')">
+
+                        ' . csrf_field() . '
+                        ' . method_field('DELETE') . '
+
+                        <button type="submit"
+                            class="bg-red-600 text-white px-3 py-2 rounded-lg">
+                            Delete
+                        </button>
+                    </form>
+                ';
+            })            ->rawColumns(['edit', 'delete'])  
             ->toJson();
     }
     /**

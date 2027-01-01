@@ -46,13 +46,26 @@ public function getSemester()
             })
 
             ->addColumn('edit', function ($semester) {
-                return route('semesters.edit', $semester->id);
+                   return '<a href="' . route('semesters.edit', $semester->id) . '" class="bg-blue-600 text-white px-3 py-2 rounded-lg">Edit</a>';
             })
 
             ->addColumn('delete', function ($semester) {
-                return route('semesters.destroy', $semester->id);
-            })
+                return '
+                    <form action="' . route('assignments.destroy', $semester->id) . '"
+                        method="POST"
+                        onsubmit="return confirm(\'Are you sure you want to delete this semester?\')">
 
+                        ' . csrf_field() . '
+                        ' . method_field('DELETE') . '
+
+                        <button type="submit"
+                            class="bg-red-600 text-white px-3 py-2 rounded-lg">
+                            Delete
+                        </button>
+                    </form>
+                ';
+            })
+            ->rawColumns(['edit', 'delete'])  
             ->toJson();
     }
 
