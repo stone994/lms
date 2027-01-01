@@ -6,25 +6,26 @@
 <link rel="stylesheet"
     href="https://cdn.datatables.net/2.3.4/css/dataTables.dataTables.min.css">
 
-{{ html()->div()->class('container-fluid pt-4')->open() }}
+<div class="container-fluid pt-4">
 
-    {{ html()->div()->class('flex justify-between items-center mb-3 ml-3')->open() }}
+    <div class="flex justify-between items-center mb-3 ml-3">
+        <h2 class="text-2xl font-bold">Assignments</h2>
 
-        <h2 class="text-2xl font-bold">Assignment</h2>
-
-        {{ html()->a(route('assignments.create'), 'New Assignment')
-            ->class('inline-flex items-center px-4 py-2 mr-3 bg-blue-600 hover:bg-blue-700 text-white font-medium text-sm rounded-md shadow-sm') }}
-
-    {{ html()->div()->close() }}
+        <a href="{{ route('assignments.create') }}"
+           class="inline-flex items-center px-4 py-2 mr-3 bg-blue-600 hover:bg-blue-700 text-white font-medium text-sm rounded-md shadow-sm">
+            New Assignment
+        </a>
+    </div>
 
     @if (session('success'))
-        {{ html()->div(session('success'))
-            ->class('bg-green-100 border-green-400 text-green-700 px-4 py-3 rounded mb-4') }}
+        <div class="bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded mb-4">
+            {{ session('success') }}
+        </div>
     @endif
 
-    {{ html()->div()->class('bg-white shadow-sm rounded-lg border border-gray-200 overflow-hidden')->open() }}
+    <div class="bg-white shadow-sm rounded-lg border border-gray-200 overflow-hidden">
 
-        {{ html()->div()->class('p-0')->open() }}
+        <div class="p-3">
 
             <table id="assignmentTable"
                 class="w-full border-collapse border border-gray-200 mb-0">
@@ -45,17 +46,15 @@
 
             </table>
 
-        {{ html()->div()->close() }}
+        </div>
+    </div>
 
-    {{ html()->div()->close() }}
-
-{{ html()->div()->close() }}
+</div>
 
 <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
 <script src="https://cdn.datatables.net/2.3.4/js/dataTables.min.js"></script>
 
 <script>
-
 $(document).ready(function () {
 
     $('#assignmentTable').DataTable({
@@ -63,24 +62,55 @@ $(document).ready(function () {
         processing: true,
         serverSide: true,
 
-        ajax: "{{ route('assignments.data') }}",
+        ajax: {
+            url: "{{ route('assignments.data') }}",
+            type: "GET",
+            error: function (xhr, error, thrown) {
+                console.log("Ajax Error:", error);
+                console.log("Status:", xhr.status);
+                console.log("Response:", xhr.responseText);
+            }
+        },
 
         columns: [
-            { data: 'id', name: 'id' },
-            { data: 'subject.name', name: 'subject.name' },
-            { data: 'teacher.name', name: 'teacher.name' },
-            { data: 'title', name: 'title' },
-            { data: 'description', name: 'description' },
-            { data: 'due_date', name: 'due_date' },
-            { data: 'total_marks', name: 'total_marks' },
-
+            {
+                data: 'id',
+                name: 'id'
+            },
+            {
+                data: 'subject.name',
+                name: 'subject.name',
+                defaultContent: '-'
+            },
+            {
+                data: 'teacher.name',
+                name: 'teacher.name',
+                defaultContent: '-'
+            },
+            {
+                data: 'title',
+                name: 'title'
+            },
+            {
+                data: 'description',
+                name: 'description',
+                defaultContent: '-'
+            },
+            {
+                data: 'due_date',
+                name: 'due_date',
+                defaultContent: '-'
+            },
+            {
+                data: 'total_marks',
+                name: 'total_marks'
+            },
             {
                 data: 'edit',
                 name: 'edit',
                 orderable: false,
                 searchable: false
             },
-
             {
                 data: 'delete',
                 name: 'delete',
@@ -92,7 +122,6 @@ $(document).ready(function () {
     });
 
 });
-
 </script>
 
 @endsection

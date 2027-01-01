@@ -3,9 +3,14 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+
 
 class AssignmentSubmission extends Model
 {
+  
+        use HasFactory;
+
     protected $fillable = [
         'assignment_id',
         'student_id',
@@ -19,4 +24,5 @@ class AssignmentSubmission extends Model
     public function student(){
         return $this->belongsTo(Student::class);
     }
+   
 }

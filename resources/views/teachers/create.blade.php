@@ -86,28 +86,50 @@
         </div>
 
         {{-- Image Upload --}}
-        <div class="mb-5">
+        {{-- Image Upload --}}
+{{-- Image Upload --}}
+<div class="mb-5">
 
-            {{ html()->label('Teacher Image', 'image')
-                ->class('block text-sm font-semibold text-gray-700 mb-2') }}
+    {{ html()->label('Teacher Image', 'image')
+        ->class('block text-sm font-semibold text-gray-700 mb-2') }}
 
-            <div class="border border-gray-300 rounded-xl p-4 bg-gray-50">
+    <div class="border border-gray-300 rounded-xl p-4 bg-gray-50">
 
-                {{ html()->file('image')
-                    ->accept('image/jpeg,image/png,image/webp')
-                    ->class('block w-full text-sm text-gray-600 file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:bg-blue-100 file:text-blue-700 file:font-semibold hover:file:bg-blue-200') }}
+        {{-- Upload New Image --}}
+        {{ html()->file('image')
+            ->id('image')
+            ->accept('image/jpeg,image/png,image/webp')
+            ->class('block w-full text-sm text-gray-600 file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:bg-blue-100 file:text-blue-700') }}
 
-                <p class="text-xs text-gray-500 mt-3">
-                    Please select a JPG, PNG or WEBP image.
-                </p>
+        {{-- Preview Selected Image --}}
+        <div class="mt-4">
 
-            </div>
+            <p class="text-sm font-medium text-gray-700 mb-2">
+                Image Preview:
+            </p>
 
-            @error('image')
-                <p class="text-red-500 text-sm mt-1">{{ $message }}</p>
-            @enderror
+            <img
+                id="imagePreview"
+                src=""
+                alt="Teacher Image"
+                width="120"
+                class="hidden rounded-lg border shadow-sm"
+            >
 
         </div>
+
+        <p class="text-xs text-gray-500 mt-3">
+            Please select a JPG, PNG or WEBP image.
+        </p>
+
+    </div>
+
+    @error('image')
+        <p class="text-red-500 text-sm mt-1">{{ $message }}</p>
+    @enderror
+
+</div>
+    
 
         {{-- Subject Checkboxes --}}
         <div>

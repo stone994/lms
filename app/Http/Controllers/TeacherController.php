@@ -25,10 +25,10 @@ class TeacherController extends Controller
         return DataTables::eloquent($teachers)
 
             ->addColumn('image', function ($teacher) {
-                return $teacher->path
-                    ? asset('storage/' . $teacher->path)
-                    : null;
-            })
+
+    return $teacher->getFirstMediaUrl('profile');
+
+})
 
             ->addColumn('subjects', function ($teacher) {
                 return $teacher->subjects
@@ -56,7 +56,7 @@ class TeacherController extends Controller
                     </form>
                 ';
             })
-            ->rawColumns(['edit', 'delete'])  
+->rawColumns(['image', 'edit', 'delete'])
             ->toJson();
     }
 
@@ -74,15 +74,17 @@ class TeacherController extends Controller
     $subjectIds = $data['subject_ids'] ?? [];
 
     unset($data['subject_ids']);
+    $teacher = Teacher::create($data);
 
-    if ($request->hasFile('image')) {
-        $data['path'] = $request->file('image')
-            ->store('teachers', 'public');
+     if ($request->hasFile('image')) {
+
+        $teacher->addMediaFromRequest('image')
+            ->toMediaCollection('profile');
+
     }
 
     unset($data['image']);
 
-    $teacher = Teacher::create($data);
 
 $teacher->subjects()->sync($subjectIds);
 
@@ -111,16 +113,18 @@ return redirect()
 
         $data = $request->validated();
 
-        if ($request->hasFile('image')) {
-            if ($teacher->path) {
-                Storage::disk('public')->delete($teacher->path);
-            }
+         unset($data['subject_ids'], $data['image']);
 
-            $data['path'] = $request->file('image')
-                ->store('teachers', 'public');
-        }
+    // Update teacher information
+    $teacher->update($data);
 
-        unset($data['image']);
+    // Upload new image
+    if ($request->hasFile('image')) {
+
+        $teacher->addMediaFromRequest('image')
+            ->toMediaCollection('profile');
+
+    }
 
         $teacher->update($data);
 
@@ -132,10 +136,6 @@ return redirect()
     public function destroy(string $id)
     {
          $teacher = Teacher::findOrFail($id);
-
-        if ($teacher->path) {
-            Storage::disk('public')->delete($teacher->path);
-        }
 
         $teacher->delete();
 
