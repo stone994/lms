@@ -1,54 +1,62 @@
+
 @extends('layouts.welcome')
+
 @section('content')
-    <link rel="stylesheet"
+
+<link rel="stylesheet"
     href="https://cdn.datatables.net/2.3.4/css/dataTables.dataTables.min.css">
-    {{ html()->div()->class('container-fluid pt-4')->open() }}
+
+{{ html()->div()->class('container-fluid pt-4')->open() }}
 
     {{ html()->div()->class('flex justify-between items-center mb-3 ml-3')->open() }}
 
-<h2 class="text-2xl font-bold">
-    Assignment
-</h2>
-    {{ html()->a(route('assignments.create'),'New Assignment')->class('inline-flex items-center px-4 py-2 mr-3 bg-blue-600 hover:bg-blue-700 text-white font-medium text-sm rounded-md shadow-sm') }}
+        <h2 class="text-2xl font-bold">Assignment</h2>
+
+        {{ html()->a(route('assignments.create'), 'New Assignment')
+            ->class('inline-flex items-center px-4 py-2 mr-3 bg-blue-600 hover:bg-blue-700 text-white font-medium text-sm rounded-md shadow-sm') }}
 
     {{ html()->div()->close() }}
 
     @if (session('success'))
-        {{ html()->div(session('success'))->class('bg-green-100 border-green-400 text-green-700 px-4 py-3 rounded mb-4') }}
+        {{ html()->div(session('success'))
+            ->class('bg-green-100 border-green-400 text-green-700 px-4 py-3 rounded mb-4') }}
     @endif
 
-    {{ html()->div()->class('bg-white shadow-sm rounded-lg border border-grey-200 overflow-hidden') }}
+    {{ html()->div()->class('bg-white shadow-sm rounded-lg border border-gray-200 overflow-hidden')->open() }}
 
-    {{ html()->div()->class('p-0')->open() }}
+        {{ html()->div()->class('p-0')->open() }}
 
-    <table id="assignmentTable" class="w-full border-collapse border border-grey-200 mb-0">
+            <table id="assignmentTable"
+                class="w-full border-collapse border border-gray-200 mb-0">
 
-        <thead class="bg-gray-800 text-white">
-            <tr>
-                <th>ID</th>
-                <th>Subject</th>
-                <th>Teacher</th>
-                <th>Title</th>
-                <th>Description</th>
-                <th>Due Date</th>
-                <th>Total Marks</th>
-                <th>Edit</th>
-                <th>Delete</th>
-            </tr>
-        </thead>
-         </table>
+                <thead class="bg-gray-800 text-white">
+                    <tr>
+                        <th>ID</th>
+                        <th>Subject</th>
+                        <th>Teacher</th>
+                        <th>Title</th>
+                        <th>Description</th>
+                        <th>Due Date</th>
+                        <th>Total Marks</th>
+                        <th>Edit</th>
+                        <th>Delete</th>
+                    </tr>
+                </thead>
+
+            </table>
+
         {{ html()->div()->close() }}
 
-        {{ html()->div()->close() }}
+    {{ html()->div()->close() }}
 
-        {{ html()->div()->close() }}
+{{ html()->div()->close() }}
 
-        <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
 <script src="https://cdn.datatables.net/2.3.4/js/dataTables.min.js"></script>
 
 <script>
-    
-$(document).ready(function () { 
+
+$(document).ready(function () {
 
     $('#assignmentTable').DataTable({
 
@@ -58,18 +66,12 @@ $(document).ready(function () {
         ajax: "{{ route('assignments.data') }}",
 
         columns: [
-
             { data: 'id', name: 'id' },
-
-              { data: 'subject.name', name: 'subject.name' },
+            { data: 'subject.name', name: 'subject.name' },
             { data: 'teacher.name', name: 'teacher.name' },
-
             { data: 'title', name: 'title' },
-
             { data: 'description', name: 'description' },
-
             { data: 'due_date', name: 'due_date' },
-
             { data: 'total_marks', name: 'total_marks' },
 
             {
@@ -85,7 +87,6 @@ $(document).ready(function () {
                 orderable: false,
                 searchable: false
             }
-
         ]
 
     });
@@ -93,5 +94,5 @@ $(document).ready(function () {
 });
 
 </script>
-   
+
 @endsection

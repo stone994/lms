@@ -1,36 +1,32 @@
 <?php
-
 namespace App\Http\Controllers;
 
 use App\Http\Requests\AssignmentRequest;
 use App\Models\Assignment;
 use App\Models\Subject;
 use App\Models\Teacher;
-use Illuminate\Http\Request;
 use Yajra\DataTables\Facades\DataTables;
-
 
 class AssignmentController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     */
     public function index()
     {
         return view('assignments.index');
     }
 
-    public function getAssignments(){
-        $assignments =Assignment::with([
-            'subject',
-            'teacher'
-        ]);
+    public function getAssignments()
+    {
+        $assignments = Assignment::with(['subject', 'teacher']);
 
         return DataTables::eloquent($assignments)
 
-          ->addColumn('edit', function ($assignment) {
-                return '<a href="' . route('assignments.edit', $assignment->id) . '" class="bg-blue-600 text-white px-3 py-2 rounded-lg">Edit</a>';
+            ->addColumn('edit', function ($assignment) {
+                return '<a href="' . route('assignments.edit', $assignment->id) . '"
+                    class="bg-blue-600 text-white px-3 py-2 rounded-lg">
+                    Edit
+                </a>';
             })
+
             ->addColumn('delete', function ($assignment) {
                 return '
                     <form action="' . route('assignments.destroy', $assignment->id) . '"
@@ -47,79 +43,67 @@ class AssignmentController extends Controller
                     </form>
                 ';
             })
-            ->rawColumns(['edit', 'delete'])  
+
+            ->rawColumns(['edit', 'delete'])
             ->toJson();
-    
     }
-    /**
-     * Show the form for creating a new resource.
-     */
+
     public function create()
     {
-            $subjects = Subject::pluck('name', 'id');
+        $subjects = Subject::pluck('name', 'id');
         $teachers = Teacher::pluck('name', 'id');
 
-        return view('assignments.create',compact('subjects','teachers'));
-
+        return view('assignments.create', compact('subjects', 'teachers'));
     }
 
-    /**
-     * Store a newly created resource in storage.
-     */
     public function store(AssignmentRequest $request)
     {
-        $assignments = Assignment::create($request->validated());
+        Assignment::create($request->validated());
 
-        return redirect()->route('assignments.index')->with('success','assignments created successfully');
-
+        return redirect()
+            ->route('assignments.index')
+            ->with('success', 'Assignment created successfully!');
     }
 
-    /**
-     * Display the specified resource.
-     */
     public function show(string $id)
     {
-        
+        //
     }
 
-    /**
-     * Show the form for editing the specified resource.
-     */
     public function edit(string $id)
     {
-        $assignments = Assignment::with('subjects')->findOrFail($id);
+        $assignments = Assignment::with(['subject', 'teacher'])
+            ->findOrFail($id);
 
-       $subjects = Subject::pluck('name', 'id');
+        $subjects = Subject::pluck('name', 'id');
         $teachers = Teacher::pluck('name', 'id');
 
-        return view('assignments.edit', get_defined_vars());
+        return view('assignments.edit', compact(
+            'assignments',
+            'subjects',
+            'teachers'
+        ));
     }
 
-    /**
-     * Update the specified resource in storage.
-     */
     public function update(AssignmentRequest $request, string $id)
     {
-        $assignments = Assignment::findOrFail($id);
-        $assignments->update($request->validated());
-        
-        $assignments->subjects()->sync($request->input('subject_ids,[]'));
+        $assignment = Assignment::findOrFail($id);
 
-        $assignments->teacher()->sync($request->input('teacher_ids',[]));
+        $assignment->update($request->validated());
 
-        return redirect()->route('assignments.index')->with('success','assignments updateed successfully');
+        return redirect()
+            ->route('assignments.index')
+            ->with('success', 'Assignment updated successfully!');
     }
 
-    /**
-     * Remove the specified resource from storage.
-     */
-   public function destroy(string $id)
-{
-    $assignment = Assignment::findOrFail($id);
+    public function destroy(string $id)
+    {
+        $assignment = Assignment::findOrFail($id);
 
-    $assignment->delete();
+        $assignment->delete();
 
-    return redirect()->route('assignments.index')
-        ->with('success', 'Assignment deleted successfully');
-}
+        return redirect()
+            ->route('assignments.index')
+            ->with('success', 'Assignment deleted successfully!');
+    }
 }
